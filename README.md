@@ -153,3 +153,35 @@ export_chemistry(svg, "contacts.svg")
 The chemistry engine also provides SMILES/SDF feature perception, explicit reaction schemes, electron arrows, and geometric contact screening. Distances come from supplied Cartesian coordinates; 2D diagrams are schematic. XYZ bond orders require complete explicit-hydrogen geometry and correct total charge. Protein templates assume conventional protonation; polar proximity and water bridges are candidates, not confirmed hydrogen bonds. No automatic docking, pH prediction, energetic inference or periodic boundary handling. Dense diagrams may contain connector crossings. Chemistry functionality is under validation, and is not represented as an independently benchmarked stable release.
 
 Run full tests with `python -m pytest -q` after installing chemistry and development extras.
+
+## Command-line interface (0.2.1)
+
+Install with `python -m pip install --upgrade figentra`. Use either
+`figentra` or `python -m figentra` (the latter also works if the scripts
+directory is not on PATH).
+
+```bash
+figentra --version
+figentra --help
+figentra doctor
+figentra info
+figentra demo --output-dir figures
+figentra venn Host Pathogen Environment --center Disease
+figentra workflow "Data collection" "Model training" "Validation"
+figentra gantt schedule.csv --xlabel Month --output-dir figures
+figentra chemistry optimized.xyz --charge 0 --output molecule.svg
+```
+
+Gantt CSV example (numeric start and duration in the same units):
+
+```csv
+label,start,duration
+Literature review,0,8
+Data collection,1,3
+Validation,4,2
+```
+
+Diagram commands accept `--name`, `--output-dir` and `--formats png pdf svg tiff`.
+Chemistry requires the optional chemistry extras (`pip install "figentra[chemistry]"`);
+XYZ bond-order inference requires explicit hydrogens and the correct total charge.
+The demo is illustrative, not experimental data.
