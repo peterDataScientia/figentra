@@ -16,18 +16,18 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
-      - name: Create Figentra v0.1.2 release (one-time)
+      - name: Create Figentra v0.2.0 release (one-time)
         if: github.event_name == 'push'
         id: release
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          if gh release view v0.1.2 >/dev/null 2>&1; then
+          if gh release view v0.2.0 >/dev/null 2>&1; then
             echo "created=false" >> "$GITHUB_OUTPUT"
-            echo "v0.1.2 release already exists; skipping creation."
+            echo "v0.2.0 release already exists; skipping creation."
           else
-            gh release create v0.1.2 --target "$GITHUB_SHA" --title "Figentra v0.1.2" --notes "Fix approved unit-label brackets; retain standardized scientific figure styling and multi-format export." --latest
+            gh release create v0.2.0 --target "$GITHUB_SHA" --title "Figentra v0.2.0" --notes "Add scientific diagrams (including Gantt charts, workflows and Venn diagrams), TIFF export, and optional native SVG chemistry tools under validation. Preserve approved scientific figure styling." --latest
             echo "created=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-python@v5
